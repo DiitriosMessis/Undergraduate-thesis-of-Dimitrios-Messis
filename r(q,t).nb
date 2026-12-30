@@ -1,0 +1,1131 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     41159,       1123]
+NotebookOptionsPosition[     36116,       1048]
+NotebookOutlinePosition[     36516,       1064]
+CellTagsIndexPosition[     36473,       1061]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{"Clear", "[", 
+  RowBox[{"r", ",", "q", ",", "r0", ",", "tq"}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"integrandT", "[", 
+   RowBox[{"r_", ",", "q_", ",", "r0_"}], "]"}], ":=", 
+  RowBox[{
+   RowBox[{"r", "^", "3"}], "/", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"r", "-", "r0"}], ")"}], "*", 
+     RowBox[{"Sqrt", "[", 
+      RowBox[{"r", "*", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"r", "^", "3"}], "-", 
+         RowBox[{
+          RowBox[{"q", "^", "2"}], "*", "r"}], "+", 
+         RowBox[{
+          RowBox[{"q", "^", "2"}], "*", "r0"}]}], ")"}]}], "]"}]}], 
+    ")"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Finalt", ":=", 
+   RowBox[{
+    RowBox[{"Series", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"r", "^", "3"}], "/", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"r", "-", "r0"}], ")"}], "*", 
+         RowBox[{"Sqrt", "[", 
+          RowBox[{"r", "*", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"r", "^", "3"}], "-", 
+             RowBox[{
+              RowBox[{"q", "^", "2"}], "*", "r"}], "+", 
+             RowBox[{
+              RowBox[{"q", "^", "2"}], "*", "r0"}]}], ")"}]}], "]"}]}], 
+        ")"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"r0", ",", "0", ",", "1"}], "}"}]}], "]"}], "//", "Normal"}]}],
+   ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", 
+  "[", "\"\<The equation for tq(r)as a first order peturbation when r>>r0 is:\
+\>\"", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "Finalt", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", 
+  "[", "\"\<We write it as tq(r)=\!\(\*FractionBox[\(r\), \
+SqrtBox[\(\(-\*SuperscriptBox[\(q\), \(2\)]\) + \*SuperscriptBox[\(r\), \
+\(2\)]\)]]\)+\!\(\*FractionBox[\(r0\), SqrtBox[\(\(-\*SuperscriptBox[\(q\), \
+\(2\)]\) + \*SuperscriptBox[\(r\), \
+\(2\)]\)]]\)-\!\(\*FractionBox[SuperscriptBox[\(r0q\), \(2\)], \
+SuperscriptBox[\((\(-\*SuperscriptBox[\(q\), \(2\)]\) + \
+\*SuperscriptBox[\(r\), \(2\)])\), \(3/2\)]]\)\>\"", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "\"\<We will now integrate the different terms\>\"", 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Inter1", ":=", 
+  RowBox[{"Integrate", "[", 
+   RowBox[{
+    FractionBox["r", 
+     SqrtBox[
+      RowBox[{
+       RowBox[{"-", 
+        SuperscriptBox["q", "2"]}], "+", 
+       SuperscriptBox["r", "2"]}]]], ",", "r"}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "\"\<The integral of the first term is:\>\"", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "Inter1", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Inter2", ":=", 
+  RowBox[{"Integrate", "[", 
+   RowBox[{
+    RowBox[{"r0", "/", 
+     RowBox[{"(", 
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{"r", "^", "2"}], "-", 
+        RowBox[{"q", "^", "2"}]}], "]"}], ")"}]}], ",", "r"}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "\"\<The integral of the second term is:\>\"", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "Inter2", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Inter3", ":=", 
+  RowBox[{"Integrate", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "r0"}], "*", 
+     RowBox[{
+      RowBox[{"q", "^", "2"}], "/", 
+      RowBox[{"(", 
+       RowBox[{"2", "*", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"r", "^", "2"}], "-", 
+           RowBox[{"q", "^", "2"}]}], ")"}], "^", 
+         RowBox[{"(", 
+          RowBox[{"3", "/", "2"}], ")"}]}]}], ")"}]}]}], ",", "r"}], 
+   "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "\"\<The integral of the third term is:\>\"", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "Inter3", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Inter", ":=", 
+  RowBox[{"Inter1", "+", "Inter2", "+", "Inter3", "+", "C"}]}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "\"\<The final integral tq(r) is the sum:\>\"", 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "Inter", "]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Asymptot", ":=", 
+   RowBox[{
+    RowBox[{"Series", "[", 
+     RowBox[{"Inter", ",", 
+      RowBox[{"{", 
+       RowBox[{"r", ",", "Infinity", ",", "0"}], "}"}]}], "]"}], "//", 
+    "Normal"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "\"\<tq(r) when r\[Rule]\[Infinity] takes the form\>\"",
+   "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "Asymptot", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"tinfinity", ":=", 
+  RowBox[{"r", "+", 
+   RowBox[{"r0", "*", 
+    RowBox[{"Log", "[", 
+     RowBox[{"r", "/", "r0"}], "]"}]}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "\"\<We want to aproximate this expression:\>\"", 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "tinfinity", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", 
+  "[", "\"\<In order to find the best fitted C we solve the equation tq(r\
+\[Rule]\[Infinity])=r+r0Log(r/r0) \>\"", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "\"\<This yields the result:\>\"", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Solve", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"Asymptot", "-", "tinfinity"}], "==", "0"}], ",", "C"}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"InterFinal", ":=", 
+  RowBox[{"Inter", "/.", 
+   RowBox[{"{", 
+    RowBox[{"C", "\[Rule]", 
+     RowBox[{
+      FractionBox["1", "2"], " ", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"-", "r0"}], "-", 
+        RowBox[{"2", " ", "r0", " ", 
+         RowBox[{"Log", "[", "2", "]"}]}], "-", 
+        RowBox[{"2", " ", "r0", " ", 
+         RowBox[{"Log", "[", "r", "]"}]}], "+", 
+        RowBox[{"2", " ", "r0", " ", 
+         RowBox[{"Log", "[", 
+          FractionBox["r", "r0"], "]"}]}]}], ")"}]}]}], "}"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "\"\<the final expression for tq(r) is:\>\"", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "InterFinal", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"TqFinal", ":=", 
+  RowBox[{
+   SqrtBox[
+    RowBox[{
+     RowBox[{"-", 
+      SuperscriptBox["q", "2"]}], "+", 
+     SuperscriptBox["r", "2"]}]], "+", 
+   RowBox[{
+    RowBox[{"r0", "/", "2"}], "*", 
+    RowBox[{"(", 
+     RowBox[{
+      FractionBox[
+       RowBox[{"r", " "}], 
+       RowBox[{" ", 
+        SqrtBox[
+         RowBox[{
+          RowBox[{"-", 
+           SuperscriptBox["q", "2"]}], "+", 
+          SuperscriptBox["r", "2"]}]]}]], "-", "1"}], ")"}]}], "+", 
+   RowBox[{"r0", "*", 
+    RowBox[{"Log", "[", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"r", "+", 
+        SqrtBox[
+         RowBox[{
+          RowBox[{"-", 
+           SuperscriptBox["q", "2"]}], "+", 
+          SuperscriptBox["r", "2"]}]]}], ")"}], "/", 
+      RowBox[{"(", 
+       RowBox[{"2", "r0"}], ")"}]}], "]"}]}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "\"\<We will now invert this to get r(q,t)\>\"", 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", 
+  "[", "\"\<For the 0th order peturbation r0=0 so that \
+t\[Tilde]\!\(\*SqrtBox[\(\*SuperscriptBox[\(ro\), \(2\)] - \
+\*SuperscriptBox[\(q\), \(2\)]\)]\). Solving this for r we get:\>\"", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Solve", "[", 
+  RowBox[{
+   RowBox[{"t", "==", 
+    SqrtBox[
+     RowBox[{
+      SuperscriptBox["r", "2"], "-", 
+      SuperscriptBox["q", "2"]}]]}], ",", "r"}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "\"\<We keep the positive solution\>\"", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"ro", ":=", 
+  SqrtBox[
+   RowBox[{
+    SuperscriptBox["q", "2"], "+", 
+    SuperscriptBox["t", "2"]}]]}], "\[IndentingNewLine]", 
+ RowBox[{"Print", 
+  "[", "\"\<The first order peturbation for r is r=ro+r0*r1  (1)\>\"", 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", 
+  "[", "\"\<If we relace ro in the expression for tq(r) we get:\>\"", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"TqFinal", "/.", 
+  RowBox[{"{", 
+   RowBox[{"r", "\[Rule]", 
+    SqrtBox[
+     RowBox[{
+      SuperscriptBox["q", "2"], "+", 
+      SuperscriptBox["t", "2"]}]]}], "}"}]}], "\[IndentingNewLine]", 
+ RowBox[{"Print", 
+  "[", "\"\<We replace r in the first term with r=ro+r0*r1 so that we \
+get:\>\"", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Tq", ":=", 
+  RowBox[{
+   SqrtBox[
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"ro", "+", 
+        RowBox[{"r0", "*", "r1"}]}], ")"}], "^", "2"}], "-", 
+     RowBox[{"q", "^", "2"}]}]], "+", 
+   RowBox[{
+    FractionBox["1", "2"], " ", "r0", " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"-", "1"}], "+", 
+      FractionBox[
+       RowBox[{" ", 
+        SqrtBox[
+         RowBox[{
+          SuperscriptBox["q", "2"], "+", 
+          SuperscriptBox["t", "2"]}]]}], "t"]}], ")"}]}], "+", 
+   RowBox[{"r0", " ", 
+    RowBox[{"Log", "[", 
+     FractionBox[
+      RowBox[{"t", "+", 
+       SqrtBox[
+        RowBox[{
+         SuperscriptBox["q", "2"], "+", 
+         SuperscriptBox["t", "2"]}]]}], 
+      RowBox[{"2", " ", "r0"}]], "]"}]}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "Tq", "]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Series2", ":=", 
+   RowBox[{
+    RowBox[{"Series", "[", 
+     RowBox[{
+      SqrtBox[
+       RowBox[{
+        RowBox[{"-", 
+         SuperscriptBox["q", "2"]}], "+", 
+        SuperscriptBox[
+         RowBox[{"(", 
+          RowBox[{"ro", "+", 
+           RowBox[{"r1", " ", "r0"}]}], ")"}], "2"]}]], ",", 
+      RowBox[{"{", 
+       RowBox[{"r0", ",", "0", ",", "1"}], "}"}]}], "]"}], "//", "Normal"}]}],
+   ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "\"\<We expand the first term and we get:\>\"", 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "Series2", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", 
+  "[", "\"\<We sunstitute ro=\!\(\*SqrtBox[\(\*SuperscriptBox[\(t\), \(2\)] + \
+\*SuperscriptBox[\(q\), \(2\)]\)]\)and \
+t=\!\(\*SqrtBox[\(\*SuperscriptBox[\(ro\), \(2\)] - \*SuperscriptBox[\(q\), \
+\(2\)]\)]\) and we get:\>\"", "]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{
+    FractionBox[
+     RowBox[{"r0", " ", "r1", " ", "ro"}], 
+     SqrtBox[
+      RowBox[{
+       RowBox[{"-", 
+        SuperscriptBox["q", "2"]}], "+", 
+       SuperscriptBox["ro", "2"]}]]], "+", 
+    SqrtBox[
+     RowBox[{
+      RowBox[{"-", 
+       SuperscriptBox["q", "2"]}], "+", 
+      SuperscriptBox["ro", "2"]}]]}], "}"}], "/.", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"ro", "\[Rule]", 
+     SqrtBox[
+      RowBox[{
+       SuperscriptBox["t", "2"], "+", 
+       SuperscriptBox["q", "2"]}]]}], ",", 
+    RowBox[{
+     SqrtBox[
+      RowBox[{
+       SuperscriptBox["ro", "2"], "-", 
+       SuperscriptBox["q", "2"]}]], "\[Rule]", "t"}]}], "}"}]}], "\[IndentingNewLine]", 
+ RowBox[{"TqFinal", ":=", 
+  RowBox[{"Tq", "/.", 
+   RowBox[{"{", 
+    RowBox[{
+     SqrtBox[
+      RowBox[{
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"ro", "+", 
+          RowBox[{"r0", "*", "r1"}]}], ")"}], "^", "2"}], "-", 
+       RowBox[{"q", "^", "2"}]}]], "\[Rule]", 
+     RowBox[{"t", "+", 
+      FractionBox[
+       RowBox[{"r0", " ", "r1", " ", 
+        SqrtBox[
+         RowBox[{
+          SuperscriptBox["q", "2"], "+", 
+          SuperscriptBox["t", "2"]}]]}], "t"]}]}], "}"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "\"\<Now tq(r) is\>\"", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "TqFinal", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", 
+  "[", "\"\<We aproximate tq(r)\[TildeTilde]t and solving for r1 we get:\>\"",
+   "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Solve", "[", 
+  RowBox[{
+   RowBox[{"TqFinal", "==", "t"}], ",", "r1"}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"r", ":=", 
+  RowBox[{"ro", "+", 
+   RowBox[{"r0", "*", "r1"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"rFinal", ":=", 
+  RowBox[{"r", "/.", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"ro", "\[Rule]", 
+      SqrtBox[
+       RowBox[{
+        SuperscriptBox["t", "2"], "+", 
+        SuperscriptBox["q", "2"]}]]}], ",", 
+     RowBox[{"r1", "\[Rule]", 
+      FractionBox[
+       RowBox[{"t", "-", 
+        SqrtBox[
+         RowBox[{
+          SuperscriptBox["q", "2"], "+", 
+          SuperscriptBox["t", "2"]}]], "-", 
+        RowBox[{"2", " ", "t", " ", 
+         RowBox[{"Log", "[", 
+          FractionBox[
+           RowBox[{"t", "+", 
+            SqrtBox[
+             RowBox[{
+              SuperscriptBox["q", "2"], "+", 
+              SuperscriptBox["t", "2"]}]]}], 
+           RowBox[{"2", " ", "r0"}]], "]"}]}]}], 
+       RowBox[{"2", " ", 
+        SqrtBox[
+         RowBox[{
+          SuperscriptBox["q", "2"], "+", 
+          SuperscriptBox["t", "2"]}]]}]]}]}], "}"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "\"\<Now we replace ro and r1  into (1) to get\>\"", 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", "rFinal", "]"}]}], "Input",
+ CellChangeTimes->{{3.992065866928686*^9, 3.9920670603566074`*^9}, {
+  3.992067096132824*^9, 3.992067457159235*^9}, {3.9920675120451984`*^9, 
+  3.992067512511715*^9}, {3.9921058841931553`*^9, 3.9921058883068676`*^9}, {
+  4.005389428633835*^9, 4.005389429017414*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"6cceec36-1439-5341-9d05-26299f9b9852"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"The equation for tq(r)as a first order peturbation when \
+r>>r0 is:\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.00538944020697*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"1a3f14d7-fe26-d040-b4df-34b34b8efa49"],
+
+Cell[BoxData[
+ RowBox[{
+  FractionBox[
+   SuperscriptBox["r", "2"], 
+   SqrtBox[
+    RowBox[{"r", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", 
+         SuperscriptBox["q", "2"]}], " ", "r"}], "+", 
+       SuperscriptBox["r", "3"]}], ")"}]}]]], "+", 
+  FractionBox[
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"-", "3"}], " ", 
+       SuperscriptBox["q", "2"], " ", "r"}], "+", 
+      RowBox[{"2", " ", 
+       SuperscriptBox["r", "3"]}]}], ")"}], " ", "r0"}], 
+   RowBox[{"2", " ", 
+    SqrtBox[
+     RowBox[{
+      RowBox[{"-", 
+       SuperscriptBox["r", "2"]}], " ", 
+      RowBox[{"(", 
+       RowBox[{
+        SuperscriptBox["q", "2"], "-", 
+        SuperscriptBox["r", "2"]}], ")"}]}]], " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"-", 
+       SuperscriptBox["q", "2"]}], "+", 
+      SuperscriptBox["r", "2"]}], ")"}]}]]}]], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.0053894408759537`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"50da1617-4309-2344-8f91-29a58a49bc38"],
+
+Cell[BoxData["\<\"We write it as tq(r)=\\!\\(\\*FractionBox[\\(r\\), SqrtBox[\
+\\(\\(-\\*SuperscriptBox[\\(q\\), \\(2\\)]\\) + \\*SuperscriptBox[\\(r\\), \
+\\(2\\)]\\)]]\\)+\\!\\(\\*FractionBox[\\(r0\\), \
+SqrtBox[\\(\\(-\\*SuperscriptBox[\\(q\\), \\(2\\)]\\) + \
+\\*SuperscriptBox[\\(r\\), \
+\\(2\\)]\\)]]\\)-\\!\\(\\*FractionBox[SuperscriptBox[\\(r0q\\), \\(2\\)], \
+SuperscriptBox[\\((\\(-\\*SuperscriptBox[\\(q\\), \\(2\\)]\\) + \
+\\*SuperscriptBox[\\(r\\), \\(2\\)])\\), \\(3/2\\)]]\\)\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.005389440878977*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"8317ee1f-6b73-c14c-a359-1c551cc94ef0"],
+
+Cell[BoxData["\<\"We will now integrate the different terms\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.0053894408809757`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"861f9fbc-743e-d34d-bbf4-0aa9df5e836d"],
+
+Cell[BoxData["\<\"The integral of the first term is:\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.0053894408829556`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"3fd4cacd-1611-bb4f-a642-ba42c56b4a9d"],
+
+Cell[BoxData[
+ SqrtBox[
+  RowBox[{
+   RowBox[{"-", 
+    SuperscriptBox["q", "2"]}], "+", 
+   SuperscriptBox["r", "2"]}]]], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.005389440956005*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"571e308c-2935-1244-86fa-75f5455e0c5e"],
+
+Cell[BoxData["\<\"The integral of the second term is:\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.005389440958023*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"ccfe9bfd-38b3-f94c-a870-fe4c1505281d"],
+
+Cell[BoxData[
+ RowBox[{"r0", " ", 
+  RowBox[{"Log", "[", 
+   RowBox[{"r", "+", 
+    SqrtBox[
+     RowBox[{
+      RowBox[{"-", 
+       SuperscriptBox["q", "2"]}], "+", 
+      SuperscriptBox["r", "2"]}]]}], "]"}]}]], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.0053894409590073`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"008a3590-614a-3d4b-aee3-86bd442322f5"],
+
+Cell[BoxData["\<\"The integral of the third term is:\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.005389440959984*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"3e3f72a0-7e41-4842-a2a7-ad2925e8f8ad"],
+
+Cell[BoxData[
+ FractionBox[
+  RowBox[{"r", " ", "r0"}], 
+  RowBox[{"2", " ", 
+   SqrtBox[
+    RowBox[{
+     RowBox[{"-", 
+      SuperscriptBox["q", "2"]}], "+", 
+     SuperscriptBox["r", "2"]}]]}]]], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.0053894410099545`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"1d2849e5-3b73-a248-a21d-6458bc401e3a"],
+
+Cell[BoxData["\<\"The final integral tq(r) is the sum:\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.0053894410109577`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"24edcf37-ff60-3048-be46-28977421f4fd"],
+
+Cell[BoxData[
+ RowBox[{"C", "+", 
+  SqrtBox[
+   RowBox[{
+    RowBox[{"-", 
+     SuperscriptBox["q", "2"]}], "+", 
+    SuperscriptBox["r", "2"]}]], "+", 
+  FractionBox[
+   RowBox[{"r", " ", "r0"}], 
+   RowBox[{"2", " ", 
+    SqrtBox[
+     RowBox[{
+      RowBox[{"-", 
+       SuperscriptBox["q", "2"]}], "+", 
+      SuperscriptBox["r", "2"]}]]}]], "+", 
+  RowBox[{"r0", " ", 
+   RowBox[{"Log", "[", 
+    RowBox[{"r", "+", 
+     SqrtBox[
+      RowBox[{
+       RowBox[{"-", 
+        SuperscriptBox["q", "2"]}], "+", 
+       SuperscriptBox["r", "2"]}]]}], "]"}]}]}]], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.005389441012953*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"ecd37502-f87f-5b49-9684-6894d5d265a0"],
+
+Cell[BoxData["\<\"tq(r) when r\[Rule]\[Infinity] takes the form\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.005389441013956*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"b452f9ba-5230-f644-9897-9988c0606ffc"],
+
+Cell[BoxData[
+ RowBox[{"r", "+", 
+  RowBox[{
+   FractionBox["1", "2"], " ", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"2", " ", "C"}], "+", "r0", "+", 
+     RowBox[{"2", " ", "r0", " ", 
+      RowBox[{"Log", "[", "2", "]"}]}], "+", 
+     RowBox[{"2", " ", "r0", " ", 
+      RowBox[{"Log", "[", "r", "]"}]}]}], ")"}]}]}]], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.0053894410459557`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"d08de40c-1534-4f40-afbe-f9389c5f4ce2"],
+
+Cell[BoxData["\<\"We want to aproximate this expression:\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.005389441046957*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"817a412b-0f2a-dd42-a80c-b0366cfd99e0"],
+
+Cell[BoxData[
+ RowBox[{"r", "+", 
+  RowBox[{"r0", " ", 
+   RowBox[{"Log", "[", 
+    FractionBox["r", "r0"], "]"}]}]}]], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.005389441048954*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"cc35a3fd-79bc-db47-955a-bc79c1a2d5e4"],
+
+Cell[BoxData["\<\"In order to find the best fitted C we solve the equation \
+tq(r\[Rule]\[Infinity])=r+r0Log(r/r0) \"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.0053894410499573`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"2ef0ad03-af87-1840-9254-56c26d2b8bdb"],
+
+Cell[BoxData["\<\"This yields the result:\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.005389441051956*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"2a131abb-dfc7-174b-9694-930617fd5a60"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{"C", "\[Rule]", 
+    RowBox[{
+     FractionBox["1", "2"], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"-", "r0"}], "-", 
+       RowBox[{"2", " ", "r0", " ", 
+        RowBox[{"Log", "[", "2", "]"}]}], "-", 
+       RowBox[{"2", " ", "r0", " ", 
+        RowBox[{"Log", "[", "r", "]"}]}], "+", 
+       RowBox[{"2", " ", "r0", " ", 
+        RowBox[{"Log", "[", 
+         FractionBox["r", "r0"], "]"}]}]}], ")"}]}]}], "}"}], "}"}]], "Output",
+ CellChangeTimes->{3.9920674596354046`*^9, 3.9920675165080376`*^9, 
+  3.9921058952882423`*^9, 3.992169925786785*^9, 4.0053894411919537`*^9},
+ CellLabel->"Out[28]=",ExpressionUUID->"5586ab02-d8bd-114f-bdd9-d02425651249"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"the final expression for tq(r) is:\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.0053894411969986`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"7c63e03d-435e-6b41-99a5-aecf1c36a2c5"],
+
+Cell[BoxData[
+ RowBox[{
+  SqrtBox[
+   RowBox[{
+    RowBox[{"-", 
+     SuperscriptBox["q", "2"]}], "+", 
+    SuperscriptBox["r", "2"]}]], "+", 
+  FractionBox[
+   RowBox[{"r", " ", "r0"}], 
+   RowBox[{"2", " ", 
+    SqrtBox[
+     RowBox[{
+      RowBox[{"-", 
+       SuperscriptBox["q", "2"]}], "+", 
+      SuperscriptBox["r", "2"]}]]}]], "+", 
+  RowBox[{"r0", " ", 
+   RowBox[{"Log", "[", 
+    RowBox[{"r", "+", 
+     SqrtBox[
+      RowBox[{
+       RowBox[{"-", 
+        SuperscriptBox["q", "2"]}], "+", 
+       SuperscriptBox["r", "2"]}]]}], "]"}]}], "+", 
+  RowBox[{
+   FractionBox["1", "2"], " ", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"-", "r0"}], "-", 
+     RowBox[{"2", " ", "r0", " ", 
+      RowBox[{"Log", "[", "2", "]"}]}], "-", 
+     RowBox[{"2", " ", "r0", " ", 
+      RowBox[{"Log", "[", "r", "]"}]}], "+", 
+     RowBox[{"2", " ", "r0", " ", 
+      RowBox[{"Log", "[", 
+       FractionBox["r", "r0"], "]"}]}]}], ")"}]}]}]], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.0053894412009544`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"c8fcd532-5535-1044-97bc-85d43af673b0"],
+
+Cell[BoxData["\<\"We will now invert this to get r(q,t)\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.005389441203953*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"89aa38bd-c573-c246-ba06-bc1ad255226a"],
+
+Cell[BoxData["\<\"For the 0th order peturbation r0=0 so that \
+t\[Tilde]\\!\\(\\*SqrtBox[\\(\\*SuperscriptBox[\\(ro\\), \\(2\\)] - \
+\\*SuperscriptBox[\\(q\\), \\(2\\)]\\)]\\). Solving this for r we get:\"\>"], \
+"Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.005389441204956*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"9e31413c-6d0b-b54a-a55e-54416dc7d06f"]
+}, Open  ]],
+
+Cell[BoxData[
+ TemplateBox[{
+  "Solve", "nongen", 
+   "\"There may be values of the parameters for which some or all solutions \
+are not valid.\"", 2, 35, 1, 18111857685147316388, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{3.9921058953432407`*^9, 3.992169925870739*^9, 
+  4.0053894412800217`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"225570c0-82ca-2a4c-9cfd-d40e0957aa8c"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"r", "\[Rule]", 
+     RowBox[{"-", 
+      SqrtBox[
+       RowBox[{
+        SuperscriptBox["q", "2"], "+", 
+        SuperscriptBox["t", "2"]}]]}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"r", "\[Rule]", 
+     SqrtBox[
+      RowBox[{
+       SuperscriptBox["q", "2"], "+", 
+       SuperscriptBox["t", "2"]}]]}], "}"}]}], "}"}]], "Output",
+ CellChangeTimes->{3.9920674596354046`*^9, 3.9920675165080376`*^9, 
+  3.9921058952882423`*^9, 3.992169925786785*^9, 4.005389441288954*^9},
+ CellLabel->"Out[35]=",ExpressionUUID->"e09e2187-5b1e-9c48-a076-b3fb2673dd7b"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"We keep the positive solution\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.005389441289953*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"d4669534-e14d-664e-bf8c-e2ef618233a6"],
+
+Cell[BoxData["\<\"The first order peturbation for r is r=ro+r0*r1  (1)\"\>"], \
+"Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.0053894412929554`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"39bca2f7-c72d-7642-8d1f-aa9eb9ca535a"],
+
+Cell[BoxData["\<\"If we relace ro in the expression for tq(r) we get:\"\>"], \
+"Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.0053894412959538`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"45c31d49-9eea-b648-9e02-32faea6c47af"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  SqrtBox[
+   SuperscriptBox["t", "2"]], "+", 
+  RowBox[{
+   FractionBox["1", "2"], " ", "r0", " ", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"-", "1"}], "+", 
+     FractionBox[
+      SqrtBox[
+       RowBox[{
+        SuperscriptBox["q", "2"], "+", 
+        SuperscriptBox["t", "2"]}]], 
+      SqrtBox[
+       SuperscriptBox["t", "2"]]]}], ")"}]}], "+", 
+  RowBox[{"r0", " ", 
+   RowBox[{"Log", "[", 
+    FractionBox[
+     RowBox[{
+      SqrtBox[
+       SuperscriptBox["t", "2"]], "+", 
+      SqrtBox[
+       RowBox[{
+        SuperscriptBox["q", "2"], "+", 
+        SuperscriptBox["t", "2"]}]]}], 
+     RowBox[{"2", " ", "r0"}]], "]"}]}]}]], "Output",
+ CellChangeTimes->{3.9920674596354046`*^9, 3.9920675165080376`*^9, 
+  3.9921058952882423`*^9, 3.992169925786785*^9, 4.005389441296953*^9},
+ CellLabel->"Out[40]=",ExpressionUUID->"d9123cb8-e357-2840-827b-3da0d9e22306"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"We replace r in the first term with r=ro+r0*r1 so that we \
+get:\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.005389441300953*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"2cafae5f-5e8a-2740-8cd4-712b2bd12581"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   FractionBox["1", "2"], " ", "r0", " ", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"-", "1"}], "+", 
+     FractionBox[
+      SqrtBox[
+       RowBox[{
+        SuperscriptBox["q", "2"], "+", 
+        SuperscriptBox["t", "2"]}]], "t"]}], ")"}]}], "+", 
+  SqrtBox[
+   RowBox[{
+    RowBox[{"-", 
+     SuperscriptBox["q", "2"]}], "+", 
+    SuperscriptBox[
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"r0", " ", "r1"}], "+", 
+       SqrtBox[
+        RowBox[{
+         SuperscriptBox["q", "2"], "+", 
+         SuperscriptBox["t", "2"]}]]}], ")"}], "2"]}]], "+", 
+  RowBox[{"r0", " ", 
+   RowBox[{"Log", "[", 
+    FractionBox[
+     RowBox[{"t", "+", 
+      SqrtBox[
+       RowBox[{
+        SuperscriptBox["q", "2"], "+", 
+        SuperscriptBox["t", "2"]}]]}], 
+     RowBox[{"2", " ", "r0"}]], "]"}]}]}]], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.005389441303953*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"3fd0ce95-4465-df4a-9234-7f31dd4488ec"],
+
+Cell[BoxData["\<\"We expand the first term and we get:\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.0053894413069534`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"674eed39-efa2-ed48-afc5-60c0f08e9986"],
+
+Cell[BoxData[
+ RowBox[{
+  SqrtBox[
+   SuperscriptBox["t", "2"]], "+", 
+  FractionBox[
+   RowBox[{"r0", " ", "r1", " ", 
+    SqrtBox[
+     RowBox[{
+      SuperscriptBox["q", "2"], "+", 
+      SuperscriptBox["t", "2"]}]]}], 
+   SqrtBox[
+    SuperscriptBox["t", "2"]]]}]], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.0053894413339767`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"38d6d945-08fa-8047-8e38-2cb6ed8f82d6"],
+
+Cell[BoxData["\<\"We sunstitute ro=\\!\\(\\*SqrtBox[\\(\\*SuperscriptBox[\\(t\
+\\), \\(2\\)] + \\*SuperscriptBox[\\(q\\), \\(2\\)]\\)]\\)and \
+t=\\!\\(\\*SqrtBox[\\(\\*SuperscriptBox[\\(ro\\), \\(2\\)] - \
+\\*SuperscriptBox[\\(q\\), \\(2\\)]\\)]\\) and we get:\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.0053894413359528`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"4b7d04a8-31ec-7c47-bbaf-322df83c95bc"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"t", "+", 
+   FractionBox[
+    RowBox[{"r0", " ", "r1", " ", 
+     SqrtBox[
+      RowBox[{
+       SuperscriptBox["q", "2"], "+", 
+       SuperscriptBox["t", "2"]}]]}], 
+    SqrtBox[
+     SuperscriptBox["t", "2"]]]}], "}"}]], "Output",
+ CellChangeTimes->{3.9920674596354046`*^9, 3.9920675165080376`*^9, 
+  3.9921058952882423`*^9, 3.992169925786785*^9, 4.0053894413379574`*^9},
+ CellLabel->"Out[48]=",ExpressionUUID->"bea429af-ba52-7040-aa80-d1f3031a88f5"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"Now tq(r) is\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.0053894413419514`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"c9f80158-f44e-9449-96bf-465fbaaa0f00"],
+
+Cell[BoxData[
+ RowBox[{"t", "+", 
+  FractionBox[
+   RowBox[{"r0", " ", "r1", " ", 
+    SqrtBox[
+     RowBox[{
+      SuperscriptBox["q", "2"], "+", 
+      SuperscriptBox["t", "2"]}]]}], "t"], "+", 
+  RowBox[{
+   FractionBox["1", "2"], " ", "r0", " ", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"-", "1"}], "+", 
+     FractionBox[
+      SqrtBox[
+       RowBox[{
+        SuperscriptBox["q", "2"], "+", 
+        SuperscriptBox["t", "2"]}]], "t"]}], ")"}]}], "+", 
+  RowBox[{"r0", " ", 
+   RowBox[{"Log", "[", 
+    FractionBox[
+     RowBox[{"t", "+", 
+      SqrtBox[
+       RowBox[{
+        SuperscriptBox["q", "2"], "+", 
+        SuperscriptBox["t", "2"]}]]}], 
+     RowBox[{"2", " ", "r0"}]], "]"}]}]}]], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.005389441343956*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"4a892971-b423-e249-93be-9bd5b6310fb2"],
+
+Cell[BoxData["\<\"We aproximate tq(r)\[TildeTilde]t and solving for r1 we \
+get:\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.005389441347952*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"0713628e-6440-574f-8d71-339726da4baa"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{"r1", "\[Rule]", 
+    FractionBox[
+     RowBox[{"t", "-", 
+      SqrtBox[
+       RowBox[{
+        SuperscriptBox["q", "2"], "+", 
+        SuperscriptBox["t", "2"]}]], "-", 
+      RowBox[{"2", " ", "t", " ", 
+       RowBox[{"Log", "[", 
+        FractionBox[
+         RowBox[{"t", "+", 
+          SqrtBox[
+           RowBox[{
+            SuperscriptBox["q", "2"], "+", 
+            SuperscriptBox["t", "2"]}]]}], 
+         RowBox[{"2", " ", "r0"}]], "]"}]}]}], 
+     RowBox[{"2", " ", 
+      SqrtBox[
+       RowBox[{
+        SuperscriptBox["q", "2"], "+", 
+        SuperscriptBox["t", "2"]}]]}]]}], "}"}], "}"}]], "Output",
+ CellChangeTimes->{3.9920674596354046`*^9, 3.9920675165080376`*^9, 
+  3.9921058952882423`*^9, 3.992169925786785*^9, 4.0053894413489513`*^9},
+ CellLabel->"Out[53]=",ExpressionUUID->"a7eb7ff2-c5e1-7e4d-9e20-f1c82d41f10b"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"Now we replace ro and r1  into (1) to get\"\>"], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.0053894413519516`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"8b756ece-81eb-ea4a-be93-d9a38174eb41"],
+
+Cell[BoxData[
+ RowBox[{
+  SqrtBox[
+   RowBox[{
+    SuperscriptBox["q", "2"], "+", 
+    SuperscriptBox["t", "2"]}]], "+", 
+  FractionBox[
+   RowBox[{"r0", " ", 
+    RowBox[{"(", 
+     RowBox[{"t", "-", 
+      SqrtBox[
+       RowBox[{
+        SuperscriptBox["q", "2"], "+", 
+        SuperscriptBox["t", "2"]}]], "-", 
+      RowBox[{"2", " ", "t", " ", 
+       RowBox[{"Log", "[", 
+        FractionBox[
+         RowBox[{"t", "+", 
+          SqrtBox[
+           RowBox[{
+            SuperscriptBox["q", "2"], "+", 
+            SuperscriptBox["t", "2"]}]]}], 
+         RowBox[{"2", " ", "r0"}]], "]"}]}]}], ")"}]}], 
+   RowBox[{"2", " ", 
+    SqrtBox[
+     RowBox[{
+      SuperscriptBox["q", "2"], "+", 
+      SuperscriptBox["t", "2"]}]]}]]}]], "Print",
+ CellChangeTimes->{3.9920674589354496`*^9, 3.99206751636005*^9, 
+  3.9921058952172394`*^9, 3.9921699253927975`*^9, 4.005389441352951*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"9fe526d8-b9d9-ce46-809e-238c35548083"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.9920578347872505`*^9, 
+  3.9920578423344345`*^9}},ExpressionUUID->"8f13b8ba-4ff8-7b48-9e0b-\
+75f6a2faf683"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.9920558734988613`*^9, 3.992055882959032*^9}, 
+   3.992056531608345*^9},ExpressionUUID->"c9683c38-6293-eb42-a8ed-\
+c04145d20821"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.9919987549894905`*^9, 
+  3.9919987621882896`*^9}},ExpressionUUID->"14fb6203-ed42-6d41-9dee-\
+3964993ffb5c"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.9919979013307724`*^9, 3.991997916195118*^9}, 
+   3.991998303301567*^9},ExpressionUUID->"87d3b0ad-f49c-1444-acc2-\
+910675819d78"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.991998296715748*^9, 
+  3.9919982967177563`*^9}},ExpressionUUID->"c03d971f-e5a9-c747-8fd7-\
+03d7d3f3c419"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.9919978945733223`*^9, 
+  3.9919978974260044`*^9}},ExpressionUUID->"a253cba1-3f7c-1e45-a847-\
+fdf6d7853469"]
+},
+WindowSize->{1141.2, 574.8},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"3ccf97ca-2701-7a4a-8040-d14077d8a30c"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 13037, 363, 1411, "Input",ExpressionUUID->"6cceec36-1439-5341-9d05-26299f9b9852"],
+Cell[CellGroupData[{
+Cell[13638, 389, 342, 6, 22, "Print",ExpressionUUID->"1a3f14d7-fe26-d040-b4df-34b34b8efa49"],
+Cell[13983, 397, 1154, 39, 49, "Print",ExpressionUUID->"50da1617-4309-2344-8f91-29a58a49bc38"],
+Cell[15140, 438, 748, 12, 44, "Print",ExpressionUUID->"8317ee1f-6b73-c14c-a359-1c551cc94ef0"],
+Cell[15891, 452, 319, 5, 22, "Print",ExpressionUUID->"861f9fbc-743e-d34d-bbf4-0aa9df5e836d"],
+Cell[16213, 459, 312, 5, 22, "Print",ExpressionUUID->"3fd4cacd-1611-bb4f-a642-ba42c56b4a9d"],
+Cell[16528, 466, 373, 10, 24, "Print",ExpressionUUID->"571e308c-2935-1244-86fa-75f5455e0c5e"],
+Cell[16904, 478, 311, 5, 22, "Print",ExpressionUUID->"ccfe9bfd-38b3-f94c-a870-fe4c1505281d"],
+Cell[17218, 485, 467, 13, 28, "Print",ExpressionUUID->"008a3590-614a-3d4b-aee3-86bd442322f5"],
+Cell[17688, 500, 310, 5, 22, "Print",ExpressionUUID->"3e3f72a0-7e41-4842-a2a7-ad2925e8f8ad"],
+Cell[18001, 507, 452, 13, 42, "Print",ExpressionUUID->"1d2849e5-3b73-a248-a21d-6458bc401e3a"],
+Cell[18456, 522, 314, 5, 22, "Print",ExpressionUUID->"24edcf37-ff60-3048-be46-28977421f4fd"],
+Cell[18773, 529, 813, 27, 42, "Print",ExpressionUUID->"ecd37502-f87f-5b49-9684-6894d5d265a0"],
+Cell[19589, 558, 321, 5, 22, "Print",ExpressionUUID->"b452f9ba-5230-f644-9897-9988c0606ffc"],
+Cell[19913, 565, 576, 15, 35, "Print",ExpressionUUID->"d08de40c-1534-4f40-afbe-f9389c5f4ce2"],
+Cell[20492, 582, 314, 5, 22, "Print",ExpressionUUID->"817a412b-0f2a-dd42-a80c-b0366cfd99e0"],
+Cell[20809, 589, 370, 9, 34, "Print",ExpressionUUID->"cc35a3fd-79bc-db47-955a-bc79c1a2d5e4"],
+Cell[21182, 600, 375, 6, 22, "Print",ExpressionUUID->"2ef0ad03-af87-1840-9254-56c26d2b8bdb"],
+Cell[21560, 608, 299, 5, 22, "Print",ExpressionUUID->"2a131abb-dfc7-174b-9694-930617fd5a60"]
+}, Open  ]],
+Cell[21874, 616, 723, 18, 46, "Output",ExpressionUUID->"5586ab02-d8bd-114f-bdd9-d02425651249"],
+Cell[CellGroupData[{
+Cell[22622, 638, 312, 5, 22, "Print",ExpressionUUID->"7c63e03d-435e-6b41-99a5-aecf1c36a2c5"],
+Cell[22937, 645, 1191, 39, 42, "Print",ExpressionUUID->"c8fcd532-5535-1044-97bc-85d43af673b0"],
+Cell[24131, 686, 313, 5, 22, "Print",ExpressionUUID->"89aa38bd-c573-c246-ba06-bc1ad255226a"],
+Cell[24447, 693, 463, 8, 24, "Print",ExpressionUUID->"9e31413c-6d0b-b54a-a55e-54416dc7d06f"]
+}, Open  ]],
+Cell[24925, 704, 440, 11, 26, "Message",ExpressionUUID->"225570c0-82ca-2a4c-9cfd-d40e0957aa8c"],
+Cell[25368, 717, 626, 18, 39, "Output",ExpressionUUID->"e09e2187-5b1e-9c48-a076-b3fb2673dd7b"],
+Cell[CellGroupData[{
+Cell[26019, 739, 305, 5, 22, "Print",ExpressionUUID->"d4669534-e14d-664e-bf8c-e2ef618233a6"],
+Cell[26327, 746, 332, 6, 22, "Print",ExpressionUUID->"39bca2f7-c72d-7642-8d1f-aa9eb9ca535a"],
+Cell[26662, 754, 331, 6, 22, "Print",ExpressionUUID->"45c31d49-9eea-b648-9e02-32faea6c47af"]
+}, Open  ]],
+Cell[27008, 763, 894, 29, 56, "Output",ExpressionUUID->"d9123cb8-e357-2840-827b-3da0d9e22306"],
+Cell[CellGroupData[{
+Cell[27927, 796, 340, 6, 22, "Print",ExpressionUUID->"2cafae5f-5e8a-2740-8cd4-712b2bd12581"],
+Cell[28270, 804, 1090, 37, 46, "Print",ExpressionUUID->"3fd0ce95-4465-df4a-9234-7f31dd4488ec"],
+Cell[29363, 843, 314, 5, 22, "Print",ExpressionUUID->"674eed39-efa2-ed48-afc5-60c0f08e9986"],
+Cell[29680, 850, 522, 16, 46, "Print",ExpressionUUID->"38d6d945-08fa-8047-8e38-2cb6ed8f82d6"],
+Cell[30205, 868, 520, 8, 24, "Print",ExpressionUUID->"4b7d04a8-31ec-7c47-bbaf-322df83c95bc"]
+}, Open  ]],
+Cell[30740, 879, 493, 13, 56, "Output",ExpressionUUID->"bea429af-ba52-7040-aa80-d1f3031a88f5"],
+Cell[CellGroupData[{
+Cell[31258, 896, 290, 5, 22, "Print",ExpressionUUID->"c9f80158-f44e-9449-96bf-465fbaaa0f00"],
+Cell[31551, 903, 953, 31, 46, "Print",ExpressionUUID->"4a892971-b423-e249-93be-9bd5b6310fb2"],
+Cell[32507, 936, 338, 6, 22, "Print",ExpressionUUID->"0713628e-6440-574f-8d71-339726da4baa"]
+}, Open  ]],
+Cell[32860, 945, 897, 26, 66, "Output",ExpressionUUID->"a7eb7ff2-c5e1-7e4d-9e20-f1c82d41f10b"],
+Cell[CellGroupData[{
+Cell[33782, 975, 319, 5, 22, "Print",ExpressionUUID->"8b756ece-81eb-ea4a-be93-d9a38174eb41"],
+Cell[34104, 982, 990, 32, 58, "Print",ExpressionUUID->"9fe526d8-b9d9-ce46-809e-238c35548083"]
+}, Open  ]]
+}, Open  ]],
+Cell[35121, 1018, 156, 3, 28, "Input",ExpressionUUID->"8f13b8ba-4ff8-7b48-9e0b-75f6a2faf683"],
+Cell[35280, 1023, 177, 3, 28, "Input",ExpressionUUID->"c9683c38-6293-eb42-a8ed-c04145d20821"],
+Cell[35460, 1028, 156, 3, 28, "Input",ExpressionUUID->"14fb6203-ed42-6d41-9dee-3964993ffb5c"],
+Cell[35619, 1033, 177, 3, 28, "Input",ExpressionUUID->"87d3b0ad-f49c-1444-acc2-910675819d78"],
+Cell[35799, 1038, 154, 3, 28, "Input",ExpressionUUID->"c03d971f-e5a9-c747-8fd7-03d7d3f3c419"],
+Cell[35956, 1043, 156, 3, 28, "Input",ExpressionUUID->"a253cba1-3f7c-1e45-a847-fdf6d7853469"]
+}
+]
+*)
+
